@@ -19116,6 +19116,12 @@ Element.addMethods(Protoplus.ui);
         return found;
     },
     track: function(uuid) {
+        // Amply: disabled (Monte Nido, Dec 2026). This inserts a hidden image that requests
+        // jotform.com/events/form/... with the page URL and referrer on every page view,
+        // before any submission and regardless of cookie consent. Counsel asked that no
+        // visitor data reach Jotform before a submit. It only feeds Jotform's view counts;
+        // submissions and the Salesforce integration don't use it.
+        return;
         const self = this;
         if (document.querySelectorAll('#event_tracking_image').length > 0) {
             return;
